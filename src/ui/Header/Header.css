@@ -1,0 +1,51 @@
+.Header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(29, 29, 29, 0);
+  transition: background-color 0.2s;
+
+  &.black {
+    background-color: #1d1d1d;
+  }
+
+  padding-inline: 20px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .logo {
+    width: 210px;
+  }
+
+  .menu {
+    display: flex;
+    gap: 16px;
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      font-family: var(--font-source-sans);
+      font-weight: 700;
+      color: white;
+
+      span {
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+    }
+
+    .menu-icon {
+      width: 25px;
+      margin-bottom: 4px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .logo {
+      width: 171px;
+    }
+  }
+}
