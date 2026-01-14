@@ -1,25 +1,12 @@
 'use client';
-import { useLayoutEffect, useState } from 'react';
-import Link from 'next/link';
 import './Header.css';
+import Link from 'next/link';
 import Logo from './logo.svg';
 import { Heart, Briefcase, MessageSquare, UserRound } from 'lucide-react';
+
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useLayoutEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY >= 350)
-    ;
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    onScroll();
-
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <header className={`Header ${scrolled ? 'black' : ''}`}>
+    <header className='Header'>
       <Link href='/'>
         <Logo className='logo' />
       </Link>

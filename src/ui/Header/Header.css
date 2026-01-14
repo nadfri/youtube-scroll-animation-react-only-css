@@ -2,15 +2,14 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: rgba(29, 29, 29, 0);
-  transition: background-color 0.2s;
 
-  &.black {
-    background-color: #1d1d1d;
-  }
+  animation: header-scroll both;
+  animation-timeline: scroll();
+  animation-range: 350px 400px;
 
-  padding-inline: 20px;
   height: 65px;
+  padding-inline: 20px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,30 +21,39 @@
   .menu {
     display: flex;
     gap: 16px;
+  }
 
-    .menu-link {
-      display: flex;
-      align-items: center;
-      flex-direction: column;
-      font-family: var(--font-source-sans);
-      font-weight: 700;
-      color: white;
+  .menu-link {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    font-family: var(--font-source-sans);
+    font-weight: 700;
+    color: white;
+  }
 
-      span {
-        font-size: 10px;
-        text-transform: uppercase;
-      }
-    }
+  .menu-link span {
+    font-size: 10px;
+    text-transform: uppercase;
+  }
 
-    .menu-icon {
-      width: 25px;
-      margin-bottom: 4px;
-    }
+  .menu-icon {
+    width: 25px;
+    margin-bottom: 4px;
   }
 
   @media (max-width: 800px) {
     .logo {
       width: 171px;
     }
+  }
+}
+
+@keyframes header-scroll {
+  0% {
+    background-color: rgba(29, 29, 29, 0);
+  }
+  100% {
+    background-color: rgba(29, 29, 29, 1);
   }
 }
