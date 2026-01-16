@@ -5,7 +5,7 @@
 
   animation: header-scroll both;
   animation-timeline: scroll();
-  animation-range: 350px 400px;
+  animation-range: 370px 400px;
 
   height: 65px;
   padding-inline: 20px;
@@ -16,36 +16,6 @@
 
   .logo {
     width: 210px;
-  }
-
-  .menu {
-    display: flex;
-    gap: 16px;
-  }
-
-  .menu-link {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    font-family: var(--font-source-sans);
-    font-weight: 700;
-    color: white;
-  }
-
-  .menu-link span {
-    font-size: 10px;
-    text-transform: uppercase;
-  }
-
-  .menu-icon {
-    width: 25px;
-    margin-bottom: 4px;
-  }
-
-  @media (max-width: 800px) {
-    .logo {
-      width: 171px;
-    }
   }
 }
 

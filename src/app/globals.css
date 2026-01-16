@@ -1,19 +1,32 @@
-*{
+* {
   box-sizing: border-box;
 }
 
-body{
+body {
   margin: 0;
   min-height: 100svh;
 }
 
-a{
+a {
   text-decoration: none;
   color: inherit;
 }
 
-ul, ol{
+ul,
+ol {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.Home {
+  padding: 40px;
+  background-color: #f8f8f8;
+  font-family: 'Georgia', serif;
+
+  h3 {
+    font-size: 32px;
+    margin-top: 0px;
+    font-weight: normal;
+  }
 }
