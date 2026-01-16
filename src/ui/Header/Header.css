@@ -1,22 +1,18 @@
 .Header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 2;
-
-  animation: header-scroll both;
-  animation-timeline: scroll();
-  animation-range: 370px 400px;
 
   height: 65px;
+  width: 100%;
   padding-inline: 20px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  .logo {
-    width: 210px;
-  }
+  animation: header-scroll both;
+  animation-timeline: scroll();
+  animation-range: 385px 385px;
 }
 
 @keyframes header-scroll {

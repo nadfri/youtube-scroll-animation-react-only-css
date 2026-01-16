@@ -4,7 +4,6 @@
 
 body {
   margin: 0;
-  min-height: 100svh;
 }
 
 a {
@@ -12,21 +11,26 @@ a {
   color: inherit;
 }
 
-ul,
-ol {
+ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: normal;
+}
+
 .Home {
+  margin-top: 450px;
   padding: 40px;
-  background-color: #f8f8f8;
   font-family: 'Georgia', serif;
+  background-color: white;
 
   h3 {
     font-size: 32px;
-    margin-top: 0px;
-    font-weight: normal;
   }
 }
