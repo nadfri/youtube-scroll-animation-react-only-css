@@ -21,16 +21,21 @@ h1,
 h2,
 h3 {
   margin: 0;
+  text-align: center;
   font-weight: normal;
 }
 
 .Home {
-  margin-top: 450px;
   padding: 40px;
   font-family: 'Georgia', serif;
   background-color: white;
+  border-radius: 20px;
 
   h3 {
-    font-size: 32px;
+    font-size: 16px;
+    font-family: var(--font-source-sans);
+    font-weight: 700;
+    text-transform: uppercase;
+
   }
 }

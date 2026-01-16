@@ -10,12 +10,12 @@
   align-items: center;
   justify-content: space-between;
 
-  animation: header-scroll both;
+  animation: to-black both;
   animation-timeline: scroll();
-  animation-range: 385px 385px;
+  animation-range: 350px 385px;
 }
 
-@keyframes header-scroll {
+@keyframes to-black {
   0% {
     background-color: rgba(29, 29, 29, 0);
   }

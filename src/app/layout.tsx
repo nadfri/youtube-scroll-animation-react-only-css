@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Source_Sans_3 } from 'next/font/google';
 import { Header } from '@/ui/Header/Header';
 import { Hero } from '@/ui/Hero/Hero';
+import { SearchBar } from '@/ui/SearchBar/SearchBar';
 
 const sourceSans = Source_Sans_3({
   subsets: ['latin'],
@@ -26,6 +27,8 @@ export default function RootLayout({
         <Header />
 
         <Hero />
+
+        <SearchBar />
 
         <main>{children}</main>
       </body>
