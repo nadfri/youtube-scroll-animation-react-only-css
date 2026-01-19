@@ -1,31 +1,27 @@
 'use client';
 import { Calendar, Search } from 'lucide-react';
 import './SearchBar.css';
-import { useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 export function SearchBar() {
-  const searchBarRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!searchBarRef.current) return;
-
-      if (window.scrollY > 380) {
-        searchBarRef.current.classList.add('reduced');
-      } else {
-        searchBarRef.current.classList.remove('reduced');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const [isTop, setIsTop] = useState(false);
+  
+    useEffect(() => {
+      const handleScroll = () => {
+        setIsTop(window.scrollY > 385);
+      };
+  
+      window.addEventListener('scroll', handleScroll);
+  
+      handleScroll();
+  
+      return () => {
+        window.removeEventListener('scroll', handleScroll);
+      };
+    }, []);
 
   return (
-    <div className='SearchBar' ref={searchBarRef}>
+    <div className={isTop ? 'SearchBar reduced' : 'SearchBar'}>
       <div className='container-input'>
         <Search className='input-icon' />
         <input
