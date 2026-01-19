@@ -11,20 +11,21 @@
   align-items: center;
   gap: 2px;
 
+  transition: padding 0.2s;
+
   .container-input {
     position: relative;
     display: flex;
     align-items: center;
+    height: 100%;
+
+    background-color: white;
+    border-radius: 2px;
   }
 
   input {
     padding-inline: 48px;
-    border-radius: 2px;
     border: none;
-
-    animation: reduce-height both;
-    animation-timeline: scroll();
-    animation-range: 350px 385px;
     margin-right: 1px;
   }
 
@@ -38,9 +39,9 @@
   .input-icon {
     position: absolute;
     left: 16px;
-    color: rgb(29, 29, 29);
     width: 20px;
     height: 20px;
+    color: rgb(29, 29, 29);
   }
 
   .destination {
@@ -52,11 +53,6 @@
   }
 }
 
-@keyframes reduce-height {
-  0% {
-    height: 65px;
-  }
-  100% {
-    height: 40px;
-  }
+.SearchBar.reduced {
+  padding: 13px;
 }
