@@ -1,4 +1,4 @@
-CSS scroll animations with animation-timeline
+CSS scroll animations with animation-timeline - NextJS
 
 This project demonstrates scroll-driven animations using the CSS Animation Timeline API (animation-timeline / scroll timelines). Animations in this repo are driven with CSS only — no JavaScript required for the animation logic.
 
@@ -19,7 +19,7 @@ Open http://localhost:3000 in your browser.
 
 The following snippets are taken directly from the project components and show how the app uses scroll timelines.
 
-- Header background fade: see [src/ui/Header/Header.css](src/ui/Header/Header.css#L1-L40)
+- Header background fade: see [src/ui/Header/Header.css](src/ui/Header/Header.css)
 
 ```css
 .Header {
@@ -28,6 +28,9 @@ The following snippets are taken directly from the project components and show h
   height: 65px;
   width: 100%;
   padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
   /* animate background opacity as the page scrolls */
   animation: to-black both;
@@ -47,33 +50,39 @@ The following snippets are taken directly from the project components and show h
 
 This transitions the header background from transparent to opaque between the scroll positions at ~350px and ~385px.
 
-- Search bar shrink-on-scroll: see [src/ui/SearchBar/SearchBar.css](src/ui/SearchBar/SearchBar.css#L1-L80)
+- Search bar shrink-on-scroll: see [src/ui/SearchBar/SearchBar.css](src/ui/SearchBar/SearchBar.css)
 
 ```css
-.SearchBar input {
-  padding-inline: 48px;
-  border-radius: 2px;
-  border: none;
+.SearchBar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 65px;
+  margin-top: 350px;
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-  /* shrink the input height when the page scrolls */
-  animation: reduce-height both;
+  /* reduce vertical padding as you scroll */
+  animation: reduce-searchBar both linear;
   animation-timeline: scroll();
   animation-range: 350px 385px;
 }
 
-@keyframes reduce-height {
+@keyframes reduce-searchBar {
   0% {
-    height: 65px;
+    padding-block: 0px;
   }
   100% {
-    height: 40px;
+    padding-block: 13px;
   }
 }
 ```
 
-This makes the search input reduce its height over the same small scroll window used by the header, producing a cohesive transition.
+This shrinks the search bar vertically over the same scroll window used by the header, keeping the transition coordinated.
 
-- Hero (fixed background): see [src/ui/Hero/Hero.css](src/ui/Hero/Hero.css#L1-L40)
+- Hero (fixed background): see [src/ui/Hero/Hero.css](src/ui/Hero/Hero.css)
 
 ```css
 .Hero {
@@ -89,6 +98,32 @@ This makes the search input reduce its height over the same small scroll window 
 
 The hero is positioned as a fixed background layer; other components animate on top of it using the scroll timeline.
 
+### JavaScript alternative (with-js branch)
+
+If you prefer handling the scroll trigger in JavaScript, switch to the `with-js` branch (`git checkout with-js`). The header uses a `scroll` listener to toggle its class:
+
+```tsx
+const [isTop, setIsTop] = useState(false);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setIsTop(window.scrollY > 385);
+  };
+
+  window.addEventListener('scroll', handleScroll);
+
+  handleScroll();
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+  };
+}, []);
+
+return <header className={isTop ? 'Header black' : 'Header'}>...</header>;
+```
+
+This mirrors the CSS-driven behavior but can be extended with additional JS logic if needed.
+
 ## Notes on usage and support
 
 - The project uses the `scroll()` timeline shorthand (supported in some implementations) and `animation-timeline` + `animation-range` to bind keyframe progress to scroll position.
@@ -99,9 +134,6 @@ The hero is positioned as a fixed background layer; other components animate on 
 - `src/app` — Next.js routes and pages
 - `src/ui` — reusable UI components and examples (Header, Hero, NavBar, SearchBar)
 
-## Contributing
-
-Contributions, bug reports or example additions are welcome. Open an issue or a pull request.
 
 ## References
 
