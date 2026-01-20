@@ -11,34 +11,37 @@
   align-items: center;
   gap: 2px;
 
+  /*Animation on scroll to reduce inputs*/
+  animation: reduce-searchBar both linear;
+  animation-timeline: scroll();
+  animation-range: 350px 385px;
+
   .container-input {
     position: relative;
     display: flex;
     align-items: center;
+    height: 100%;
+
+    color: rgb(29, 29, 29);
+    background-color: white;
+    border-radius: 2px;
   }
 
   input {
     padding-inline: 48px;
-    border-radius: 2px;
-    border: none;
-
-    animation: reduce-height both;
-    animation-timeline: scroll();
-    animation-range: 350px 385px;
     margin-right: 1px;
+    border: none;
   }
 
   input::placeholder {
     font-family: var(--font-source-sans);
     font-weight: 500;
     font-size: 14px;
-    color: rgb(29, 29, 29);
   }
 
   .input-icon {
     position: absolute;
     left: 16px;
-    color: rgb(29, 29, 29);
     width: 20px;
     height: 20px;
   }
@@ -52,11 +55,11 @@
   }
 }
 
-@keyframes reduce-height {
+@keyframes reduce-searchBar {
   0% {
-    height: 65px;
+    padding-block: 0px;
   }
   100% {
-    height: 40px;
+    padding-block: 13px;
   }
 }

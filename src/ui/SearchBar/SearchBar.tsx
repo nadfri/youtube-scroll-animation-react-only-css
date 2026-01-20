@@ -9,7 +9,7 @@ export function SearchBar() {
         <input
           className='destination'
           type='text'
-          placeholder='Destination (continent, pays, région, ville'
+          placeholder='Destination (continent, pays, région, ville)'
         />
       </div>
 
