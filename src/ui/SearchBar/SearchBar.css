@@ -19,21 +19,21 @@
     align-items: center;
     height: 100%;
 
+    color: rgb(29, 29, 29);
     background-color: white;
     border-radius: 2px;
   }
 
   input {
     padding-inline: 48px;
-    border: none;
     margin-right: 1px;
+    border: none;
   }
 
   input::placeholder {
     font-family: var(--font-source-sans);
     font-weight: 500;
     font-size: 14px;
-    color: rgb(29, 29, 29);
   }
 
   .input-icon {
@@ -41,7 +41,6 @@
     left: 16px;
     width: 20px;
     height: 20px;
-    color: rgb(29, 29, 29);
   }
 
   .destination {
