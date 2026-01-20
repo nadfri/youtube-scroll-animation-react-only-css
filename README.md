@@ -4,6 +4,8 @@ This project demonstrates scroll-driven animations using the CSS Animation Timel
 
 The app contains small, focused examples that show how to use scroll timelines to animate headers, inputs and hero sections.
 
+**Watch the YouTube tutorial:** https://youtu.be/qhrKCjYrYYA
+
 ## Quick Start
 
 Install dependencies and run the dev server:
@@ -133,7 +135,6 @@ This mirrors the CSS-driven behavior but can be extended with additional JS logi
 
 - `src/app` — Next.js routes and pages
 - `src/ui` — reusable UI components and examples (Header, Hero, NavBar, SearchBar)
-
 
 ## References
 
